@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biotechnology & Cloning Lecture Quiz</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --background: #f8fafc;
+            --surface: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --success: #16a34a;
+            --error: #dc2626;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--background);
+            color: var(--text);
+            margin: 0;
+            padding: 2rem 1rem;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            margin-bottom: 2rem;
+            border-top: 5px solid var(--primary);
+        }
+
+        h1 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.8rem;
+            color: var(--text);
+        }
+
+        .description {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .card {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px -1px rgb(0 0 0 / 0.05);
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .options-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .option-item {
+            margin-bottom: 0.75rem;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option-label:hover {
+            background-color: #f1f5f9;
+            border-color: var(--text-light);
+        }
+
+        input[type="radio"] {
+            margin-right: 1rem;
+            transform: scale(1.2);
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* Results Display Styling */
+        .feedback {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 6px;
+            font-weight: 500;
+            display: none;
+        }
+
+        .feedback.correct {
+            background-color: #dcfce7;
+            color: var(--success);
+            border-left: 4px solid var(--success);
+        }
+
+        .feedback.incorrect {
+            background-color: #fee2e2;
+            color: var(--error);
+            border-left: 4px solid var(--error);
+        }
+
+        .score-banner {
+            display: none;
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            margin-bottom: 2rem;
+            border: 2px solid var(--primary);
+        }
+
+        .score-val {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .selected-correct {
+            background-color: #dcfce7 !important;
+            border-color: var(--success) !important;
+        }
+
+        .selected-wrong {
+            background-color: #fee2e2 !important;
+            border-color: var(--error) !important;
+        }
+        
+        .actual-correct {
+            border: 2px dashed var(--success) !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <form id="quizForm" action="https://formspree.io/f/xgorlkjl" method="POST">
+        
+        <div class="header">
+            <h1>Biotechnology & Cloning Assessment</h1>
+            <p class="description">Please fill in your name and answer all 30 questions based on the core mechanisms and experimental designs presented in the lecture materials.</p>
+            <div class="input-group">
+                <label for="studentName">Student Name *</label>
+                <input type="text" id="studentName" name="Student Name" required placeholder="Enter your full name">
+            </div>
+        </div>
+
+        <div id="scoreBanner" class="score-banner">
+            <h2>Your Results Submitted Successfully!</h2>
+            <div class="score-val" id="scoreDisplay">0 / 30</div>
+            <p id="percentageDisplay"></p>
+        </div>
+
+        <input type="hidden" name="_subject" value="New Quiz Submission - Biotechnology & Cloning">
+        <input type="hidden" id="hiddenTotalScore" name="Total Score Out of 30">
+        <input type="hidden" id="hiddenDetailedResults" name="Detailed Responses Breakdown">
+
+        <div id="questions-container"></div>
+
+        <button type="submit" id="submitBtn" class="btn">Submit Assessment</button>
+    </form>
+</div>
+
+<script>
+    const quizData = [
+        {
+            q: "What fundamental definition of cloning is provided at the start of the lecture?",
+            options: [
+                "The deliberate alteration of an organism's phenotype through dietary adjustments.",
+                "The production of genetically identical copies of a cell, tissue, or organism.",
+                "The process of mixing genetic material from two distinct structural species.",
+                "The acceleration of biological mutations using molecular radiation techniques."
+            ],
+            correct: 1
+        },
+        {
+            q: "In natural biological systems, regular bacterial cloning occurs primarily via which reproduction process?",
+            options: [
+                "Meiotic cross-over",
+                "Binary fission",
+                "Gametogenesis",
+                "Somatic cell fusion"
+            ],
+            correct: 1
+        },
+        {
+            q: "How do humans intentionally exploit natural vegetative propagation or plant cloning in agricultural industries?",
+            options: [
+                "By systematically exposing seeds to synthetic mutagens.",
+                "By collecting and cross-pollinating diverse wild phenotypes.",
+                "By utilizing plant cuttings or runners to multiply crop yields uniformly.",
+                "By synthesizing artificial chemical cell walls in a laboratory setting."
+            ],
+            correct: 2
+        },
+        {
+            q: "According to the lecture, which of the following is an example of a natural plant clone derived from runners?",
+            options: [
+                "A carrot root system",
+                "A strawberry plant",
+                "A natural oak tree branch",
+                "A genetically modified corn seed"
+            ],
+            correct: 1
+        },
+        {
+            q: "What basic type of molecular cloning produces identical copies of specific fragments of DNA?",
+            options: [
+                "Therapeutic cloning",
+                "Reproductive cloning",
+                "Gene cloning",
+                "Somatic cloning"
+            ],
+            correct: 2
+        },
+        {
+            q: "What is the primary operational definition of reproductive cloning outlined in the text?",
+            options: [
+                "The direct production of mature, differentiated human tissues for surgery.",
+                "The production of a totally new living organism genetically identical to the donor.",
+                "The extraction of structural proteins to build cell membranes in vitro.",
+                "The isolation of mitochondrial DNA to repair damaged natural zygotes."
+            ],
+            correct: 1
+        },
+        {
+            q: "What is the primary scientific purpose of therapeutic cloning?",
+            options: [
+                "To release cloned identical animals back into the wild to restore ecosystem balances.",
+                "To produce mature, specific cell types to study or treat human medical conditions.",
+                "To generate whole human duplicates for behavioral psychological testing.",
+                "To manufacture completely synthetic protein strains for industrial food preservation."
+            ],
+            correct: 1
+        },
+        {
+            q: "Which specific animal was notoriously cloned in 1996 using the technique of Somatic Cell Nuclear Transfer (SCNT)?",
+            options: [
+                "A calico cat named CC",
+                "A laboratory mouse",
+                "A sheep named Dolly",
+                "An African clawed frog"
+            ],
+            correct: 2
+        },
+        {
+            q: "What crucial step is performed on the adult donor egg cell prior to nuclear transfer in SCNT?",
+            options: [
+                "It is completely fertilized by donor sperm.",
+                "It is enucleated (its original nucleus is removed).",
+                "It is treated with heavy antibiotics to double cell size.",
+                "It is forced into immediate meiotic phase cross-over."
+            ],
+            correct: 1
+        },
+        {
+            q: "During the SCNT process, from what type of cell is the donor nucleus harvested?",
+            options: [
+                "An unfertilized gamete cell",
+                "A fully differentiated adult somatic cell",
+                "A completely undifferentiated embryonic blastocyst cell",
+                "A mature erythrocyte lacking structural chromosomal material"
+            ],
+            correct: 1
+        },
+        {
+            q: "How are the donor somatic nucleus and the enucleated egg cell physically merged in the SCNT procedure?",
+            options: [
+                "Through microinjection followed by a precise pulse of electricity.",
+                "Through high-speed chemical centrifugation in basic salt solutions.",
+                "By naturally incubating them together in nutrient agar for several months.",
+                "By injecting synthetic enzymes that dissolve the outer cell boundaries."
+            ],
+            correct: 0
+        },
+        {
+            q: "Where is the resulting developed embryo placed to ensure complete gestation during reproductive cloning?",
+            options: [
+                "Directly back into a continuous chemical petri dish environment.",
+                "Into the uterus of a surrogate mother organism.",
+                "Into an isolated sterile liquid tissue storage facility.",
+                "Inside the original adult somatic cell donor's ovary."
+            ],
+            correct: 1
+        },
+        {
+            q: "Why did the cloned sheep Dolly exhibit a significantly shorter lifespan and premature biological aging?",
+            options: [
+                "She lacked a functional biological respiratory tract.",
+                "The donor nucleus came from an older animal with shortened telomeres.",
+                "She was intentionally exposed to environmental radiation during mutation testing.",
+                "She failed to produce regular mature somatic cells during embryonic growth."
+            ],
+            correct: 1
+        },
+        {
+            q: "The cloned cat named CC ('Copy Cat') surprisingly differed in coat color pattern from her genetic donor. Why?",
+            options: [
+                "The cloning process caused widespread random deletions of all pigment genes.",
+                "X-chromosome inactivation during embryonic development randomly alters coat patterns.",
+                "The surrogate mother's diet chemically bleached the developing kitten's fur.",
+                "The mitochondrial DNA of the egg donor completely overrode the nuclear pigment genes."
+            ],
+            correct: 1
+        },
+        {
+            q: "In livestock farming, how can reproductive cloning be utilized as a potential agricultural application?",
+            options: [
+                "By systematically increasing the genetic diversity of wild herds.",
+                "By producing exact copies of specific individuals with exceptional commercial traits.",
+                "By preventing animals from producing any natural secondary metabolic waste.",
+                "By forcing mammals to reproduce without utilizing standard cellular translation."
+            ],
+            correct: 1
+        },
+        {
+            q: "According to the lecture, what is a potential pharmaceutical benefit of cloning transgenic animals?",
+            options: [
+                "The creation of organisms that completely resist the laws of regular cell division.",
+                "The production of valuable medical drugs or human proteins directly in animal milk.",
+                "The completely automated synthesis of chemical vaccines inside the animal's liver.",
+                "The production of non-functional proteins for simple structure modeling."
+            ],
+            correct: 1
+        },
+        {
+            q: "What defines stem cells according to the foundational biology presented in the lecture?",
+            options: [
+                "Fully specialized cells that cannot undergo any further cell divisions.",
+                "Undifferentiated cells that can divide indefinitely and differentiate into specialized cell types.",
+                "Synthetic protective structures that cover the external root tip of agricultural crops.",
+                "Redundant blood cells that carry toxic biological wastes out of regular tissue structures."
+            ],
+            correct: 1
+        },
+        {
+            q: "What are the two major structural classifications of stem cells highlighted in the text?",
+            options: [
+                "Bacterial stem cells and Viral stem cells",
+                "Embryonic stem cells and Adult stem cells",
+                "Somatic stem cells and Meiotic gamete cells",
+                "Epidermal stem cells and Cortical root cells"
+            ],
+            correct: 1
+        },
+        {
+            q: "What distinct capability sets embryonic stem cells apart from most adult stem cells?",
+            options: [
+                "They are totipotent/pluripotent and can form almost any mature cell type in the body.",
+                "They can only divide exactly twice before undergoing automatic cellular apoptosis.",
+                "They lack a defined cellular plasma membrane and exist as floating genetic polymers.",
+                "They are strictly found inside the bone marrow of fully grown adult mammals."
+            ],
+            correct: 0
+        },
+        {
+            q: "Where are adult stem cells naturally located within a mature human body to assist in ongoing tissue repair?",
+            options: [
+                "Exclusively inside the central nervous system fluid pathways.",
+                "In specialized niches within specific organs, such as the bone marrow.",
+                "Floating completely free within individual intracellular sweat glands.",
+                "They do not exist naturally in adults and must be synthesized chemically."
+            ],
+            correct: 1
+        },
+        // Questions 21-30: Higher Difficulty, Critical Thinking & Synthesis
+        {
+            q: "A research team attempts to clone an extinct mammal. They use an enucleated egg from a related modern species and a somatic nucleus from the extinct animal. If gestation succeeds, what will the genetic composition of the offspring be?",
+            options: [
+                "100% identical to the surrogate mother because she provides the uterine environment.",
+                "Nuclear DNA will match the extinct mammal, while mitochondrial DNA will match the egg donor.",
+                "Mitochondrial DNA will match the extinct mammal, while nuclear DNA will match the egg donor.",
+                "An exact 50/50 blend of both species' nuclear chromosomal materials due to cytoplasm fusion."
+            ],
+            correct: 1
+        },
+        {
+            q: "Why is the use of an electrical pulse or chemical shock considered an absolute requirement during an SCNT procedure?",
+            options: [
+                "It actively mutates the donor DNA to prevent the host immune system from rejecting it.",
+                "It strips away the structural cell wall of the donor somatic cell instantly.",
+                "It mimics natural fertilization events to initiate active embryonic cell division.",
+                "It serves to destroy any residual bacteria that are hiding inside the surrogate uterus."
+            ],
+            correct: 2
+        },
+        {
+            q: "If a scientist isolates an adult stem cell from human skin tissue, what limitation does this cell typically possess compared to an embryonic stem cell?",
+            options: [
+                "It cannot replicate its DNA or undergo any form of regular mitotic division.",
+                "It has narrow differentiation potency, meaning it can only develop into limited, related cell types.",
+                "It lacks a nucleus and relies entirely on external proteins to survive.",
+                "It automatically converts adjacent healthy cells into aggressive tumor cells upon contact."
+            ],
+            correct: 1
+        },
+        {
+            q: "Consider the cloning of the cat 'CC'. If a scientist clones an animal that has a highly distinct behavioral pattern driven by environmental learning, will the clone display identical behaviors?",
+            options: [
+                "Yes, because behaviors are entirely encoded in the base pairs of nuclear somatic DNA.",
+                "No, because environmental factors and experiences shape behavior independently of identical genetics.",
+                "Yes, because the SCNT process duplicates the active memories stored inside somatic cells.",
+                "No, because the surrogate mother's uterine configuration deletes behavioral genes completely."
+            ],
+            correct: 1
+        },
+        {
+            q: "What is the critical biological distinction regarding cell sourcing between Reproductive Cloning and Therapeutic Cloning using SCNT?",
+            options: [
+                "Reproductive cloning uses gametes, whereas therapeutic cloning relies on adult plant cuttings.",
+                "Reproductive cloning allows the blastocyst to implant in a surrogate; therapeutic cloning harvests its inner stem cells.",
+                "Reproductive cloning discards the nucleus, whereas therapeutic cloning leaves the egg nucleus completely intact.",
+                "Reproductive cloning requires a male donor, while therapeutic clonin
